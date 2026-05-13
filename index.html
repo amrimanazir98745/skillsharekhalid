@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skillshare Downloader — Save Your Learning</title>
+  <meta name="description" content="Download Skillshare courses for offline viewing with ease. Paste a link and download."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="16" fill="url(#logoGrad)"/>
+        <path d="M10 16L14.5 20.5L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+            <stop stop-color="#00C6FF"/>
+            <stop offset="1" stop-color="#7B2FF7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>SkillGrab</span>
+    </div>
+    <div class="header-badge" id="ytdlpBadge">
+      <span class="badge-dot"></span>
+      <span id="ytdlpStatus">Checking...</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="main">
+    <section class="hero">
+      <div class="hero-tag">✦ Free & Open Source</div>
+      <h1 class="hero-title">
+        Download <span class="gradient-text">Skillshare</span><br/>
+        Courses Instantly
+      </h1>
+      <p class="hero-subtitle">
+        Paste any Skillshare course URL and download it for offline viewing.<br/>
+        Supports cookies from your browser for authenticated access.
+      </p>
+
+      <!-- Main Download Card -->
+      <div class="card main-card">
+        <div class="card-section">
+          <label class="label" for="urlInput">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            Skillshare Course URL
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="url"
+              id="urlInput"
+              class="url-input"
+              placeholder="https://www.skillshare.com/en/classes/..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="paste-btn" id="pasteBtn" title="Paste from clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="2" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <div class="option-group">
+            <label class="label" for="browserSelect">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              Browser (for cookies)
+            </label>
+            <select id="browserSelect" class="select-input">
+              <option value="chrome">Chrome</option>
+              <option value="firefox">Firefox</option>
+              <option value="edge">Edge</option>
+              <option value="brave">Brave</option>
+              <option value="opera">Opera</option>
+              <option value="none">None (no cookies)</option>
+            </select>
+          </div>
+
+          <div class="option-group">
+            <label class="label" for="formatSelect">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+              Output Format
+            </label>
+            <select id="formatSelect" class="select-input">
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cookies file upload -->
+        <div class="card-section cookies-section">
+          <label class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            Or upload cookies.txt file (optional)
+          </label>
+          <div class="file-drop-zone" id="dropZone">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p id="dropText">Drop cookies.txt here or <span class="link-style">browse</span></p>
+            <input type="file" id="cookiesFile" accept=".txt" style="display:none"/>
+          </div>
+        </div>
+
+        <button class="download-btn" id="downloadBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="downloadBtnText">Start Download</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Jobs Section -->
+    <section class="section" id="jobsSection" style="display:none">
+      <h2 class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Active Downloads
+      </h2>
+      <div id="jobsList"></div>
+    </section>
+
+    <!-- Downloaded Files Section -->
+    <section class="section" id="filesSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          Downloaded Files
+        </h2>
+        <button class="refresh-btn" id="refreshFiles">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+      <div id="filesList" class="files-grid">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          <p>No downloads yet</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-section">
+      <h2 class="section-title center">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔐</div>
+          <h3>Login to Skillshare</h3>
+          <p>Log in to Skillshare in Chrome, Firefox, or Edge so your session cookies are saved.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🔗</div>
+          <h3>Paste the Link</h3>
+          <p>Copy any Skillshare class URL and paste it in the input field above.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">⬇️</div>
+          <h3>Click Download</h3>
+          <p>Hit Start Download. The tool uses your browser cookies to authenticate and download.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">📁</div>
+          <h3>Find Your Files</h3>
+          <p>Videos are saved to the <code>downloads/</code> folder organized by course name.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warning Banner -->
+    <div class="warning-banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <p>For educational and personal offline use only. Please respect Skillshare's Terms of Service and only download content you have legal access to.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built with ❤️ using <strong>yt-dlp</strong> + Flask · <span id="ytdlpVersion"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
